@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+
+  <link rel="stylesheet" href="./styles.css">
+  
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    .attribution { font-size: 11px; text-align: center; }
+    .attribution a { color: hsl(228, 45%, 44%); }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="container">
+      <picture>
+        <source media="(min-width: 768px)" srcset="./images/illustration-sign-up-desktop.svg">
+        <img src="./images/illustration-sign-up-mobile.svg" alt="newsletter sign up image">
+      </picture>
+
+    <div class="text-area">
+      <h1>Stay updated!</h1>
+      <p>Join 60,000+ product managers receiving monthly updates on:</p>
+      <ul>
+        <li> <img src="./images/icon-list.svg" alt="list-icon">Product discovery and building what matters</li>
+        <li> <img src="./images/icon-list.svg" alt="list-icon">Measuring to ensure updates are a success</li>
+        <li> <img src="./images/icon-list.svg" alt="list-icon">And much more!</li>
+      </ul>
+
+      <form action="thank-you.html" method="get" id="form" novalidate>
+        <div class="label-input">
+          <div class="label-error">
+            <label for="email">Email address</label>
+            <small id="error-msg" class="hidden">Valid email required</small>
+          </div>
+          <input type="email"  name="email" id="email" placeholder="example@email.com" required>
+        </div>
+        <button type="submit">Subscribe to monthly newsletter</button>
+    </div>
+  </div>
+</div>
+
+  
+  <div class="attribution">
+    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+    Coded by <a href="#">Kelechi Eze</a>.
+  </div>
+
+  <script>
+    const form = document.getElementById('form');
+    const emailInput = document.getElementById('email');
+    const errorMsg = document.getElementById('error-msg');
+
+    form.addEventListener('submit', (e) => {
+      if (!emailInput.validity.valid) {
+        e.preventDefault();
+        errorMsg.classList.remove('hidden');
+        emailInput.classList.add('error');
+      } else {
+        errorMsg.classList.add('hidden');
+      }
+    })
+  </script>
+</body>
+</html>
